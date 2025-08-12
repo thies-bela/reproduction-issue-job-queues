@@ -67,6 +67,31 @@ export default buildConfig({
           }
         },
       } as TaskConfig<'createPost'>,
+      {
+        retries: 2,
+        slug: 'logMessage',
+        schedule: [
+          {
+            cron: '* * * * *',
+            queue: 'default',
+          },
+        ],
+        outputSchema: [
+          {
+            name: 'message',
+            type: 'text',
+            required: true,
+          },
+        ],
+        handler: async ({ input, req }) => {
+          console.log('local test')
+          return {
+            output: {
+              message: `New message`,
+            },
+          }
+        },
+      } as TaskConfig<'logMessage'>,
     ],
     autoRun: [
       {
